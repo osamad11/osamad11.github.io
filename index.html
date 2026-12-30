@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>دليل GRCP المبسط</title>
+<meta name="description" content="شرح عربي مبسط لمنهج GRCP بمصطلحات إنجليزية، ومثال واحد من البداية للنهاية، وقاموس وأسئلة تدريبية. موقع غير رسمي.">
+<meta property="og:title" content="دليل GRCP المبسط">
+<meta property="og:description" content="شرح عربي مبسط لمنهج GRCP بمصطلحات إنجليزية، ومثال واحد من البداية للنهاية، وقاموس وأسئلة تدريبية. موقع غير رسمي.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=Almarai:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="#home"><i aria-hidden="true"></i>دليل GRCP</a><nav aria-label="أقسام الموقع" class="scroll" id="nav"></nav><button id="sbtn" aria-expanded="false" aria-controls="spanel">بحث</button></div><div id="spanel" hidden><div class="wrap"><input id="sq" type="search" placeholder="ابحث في الشرح والمصطلحات والمقارنات" aria-label="ابحث في الموقع"><div id="sres" role="status"></div></div></div></header>
+<main>
+<section class="view" id="v-home">
+ <div class="wrap hero"><div class="say"><h1>شرح منهج GRCP بالعربي، بدون حشو</h1><p>المصطلحات بالإنجليزي كما ستراها في الاختبار، ومثال واحد يرافقك من أول مفهوم إلى آخر عنصر: عيادة أسنان تفتح فرعها الثاني.</p><p class="row"><a class="btn" href="#concepts">ابدأ المذاكرة</a><a class="btn alt" href="#quiz">اختبر نفسك</a></p></div>
+ <div class="hundred"><h2>أين تقع أسئلة الاختبار المئة؟</h2><div id="grid"></div><p class="note">كل مربع سؤال واحد تقريبًا، حسب أوزان الوحدات.</p></div></div>
+ <div class="wrap"><dl class="facts"><div><dt>100</dt><dd>سؤال محسوب، وقد يضاف إليها حتى 15 غير محسوبة</dd></div><div><dt>120</dt><dd>دقيقة، أي دقيقة تقريبًا لكل سؤال</dd></div><div><dt>70</dt><dd>إجابة صحيحة للنجاح</dd></div><div class="src"><dd>الاختبار كتاب مفتوح. الأرقام من موقع OCEG في ديسمبر 2026، فراجع <a href="https://www.oceg.org/certifications/grcp">الصفحة الرسمية</a> قبل أن تختبر.</dd></div></dl></div>
+ <div class="wrap pad"><div class="cap"><h2 class="sec">المحتويات</h2><p class="note" id="prog"></p></div><div id="map"></div></div>
+</section>
+<div id="mods"></div>
+<section class="view" id="v-quick"><div class="wrap head two"><h1>مراجعة سريعة</h1><div><p>للأيام الأخيرة قبل الاختبار: ما يختلط على الناس، والأرقام التي تستحق الحفظ. اضغط أي مصطلح لتعود إلى شرحه.</p></div></div>
+ <div class="wrap pad"><h2 class="sec">لا تخلط بينهما</h2><div id="vs"></div><h2 class="sec" style="margin-top:56px">أرقام وقوائم</h2><div id="nums"></div></div></section>
+<section class="view" id="v-terms"><div class="wrap head two"><h1>قاموس المصطلحات</h1><div><p>ابحث بالإنجليزي أو بالعربي. أخفِ المعاني واختبر ذاكرتك، ثم اضغط المصطلح ليظهر معناه.</p></div></div>
+ <div class="wrap pad"><div class="row tools"><input id="find" type="search" placeholder="ابحث عن مصطلح" aria-label="ابحث عن مصطلح"><button id="hide" aria-pressed="false">أخفِ المعاني</button></div><p id="count" class="note" role="status"></p><div id="terms"></div></div></section>
+<section class="view" id="v-quiz"><div class="wrap head two"><h1>اختبر نفسك</h1><div><p>أسئلة تدريبية أصلية بالإنجليزي، وشرح كل إجابة بالعربي. تدرب على وحدة واحدة، أو جرب محاكاة بنفس عدد الأسئلة والوقت والأوزان. ليست من أسئلة OCEG.</p></div></div>
+ <div class="wrap pad quiz"><div class="row" id="pick"></div><div id="card"></div></div></section>
+</main>
+<footer><div class="wrap"><div class="by"><p>إعداد<b class="d" id="byname"></b></p><div class="row"><a class="btn" id="bytg" hidden>قناتي في تيليجرام</a><a class="btn" id="byli" hidden>حسابي في LinkedIn</a></div></div><p><b>موقع غير رسمي.</b> لا يتبع OCEG ولا ترعاه ولا تعتمده. GRCP® وGRCA® وPrincipled Performance® وOCEG® علامات تجارية لمالكها. المنهج نفسه من <a href="https://www.oceg.org/grc-capability-model-red-book/">GRC Capability Model</a>، والشرح والأمثلة والأسئلة هنا مكتوبة بصياغة أصلية ولا تغني عنه.</p><p>هذا الموقع للمذاكرة قبل الاختبار. لا تفتحه أثناء الاختبار، واعتمد فيه على المنهج الرسمي وملاحظاتك.</p></div></footer>
+<script src="content.js"></script><script src="questions.js"></script><script src="app.js"></script>
+</body></html>
