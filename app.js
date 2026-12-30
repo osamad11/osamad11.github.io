@@ -12,26 +12,38 @@ const readIn=k=>inMod(k).filter(a=>st.read[a.id]).length,full=k=>readIn(k)===inM
 // قوالب المحتوى
 const trap=t=>`<div class="trap"><h4>انتبه</h4>${(Array.isArray(t)?t:[t]).map(x=>`<p>${x}</p>`).join("")}</div>`;
 const rows=a=>`<div class="cols${a.some(x=>x[2])?"":" mini"}">${a.map(([h,p,n])=>`<div><h4>${h}</h4><p>${p}</p>${n?`<p class="note">${n}</p>`:""}</div>`).join("")}</div>`;
-const steps=a=>`<ol class="stairs">${a.map(([h,p],i)=>`<li><b>${i+1}</b><bdi class="k">${h}</bdi><span>${p}</span></li>`).join("")}</ol>`;
+const steps=a=>`<ol class="stairs">${a.map(([h,p],i)=>`<li><b><i>${i+1}</i> <bdi>${h}</bdi></b><span>${p}</span></li>`).join("")}</ol>`;
 const TOOL={late:`<div class="tool"><label for="late">التأخير بالأيام: <b id="lateN"></b></label><input id="late" type="range" min="0" max="90" value="34"><div class="zones"><i style="width:22.3%">Appetite</i><i style="width:44.4%">Tolerance</i><i style="width:33.3%">Capacity</i></div><output id="lateO" for="late"></output></div>`,
 ctl:`<div class="tool"><div class="row" id="want"></div><div class="row" id="when" style="margin-top:10px"></div><output id="ctl"></output></div>`};
 const block=b=>typeof b==="string"?`<p class="big">${b}</p>`:b.rows?rows(b.rows):b.steps?steps(b.steps):b.trap?trap(b.trap):b.ex?`<div class="cafe"><h4>في العيادة</h4><p>${b.ex}</p></div>`:TOOL[b.tool];
 const foot=id=>{const n=QS.filter(q=>q[4]===id).length,k=CHECK[id];return `<details class="chk"><summary><span>تحقق من فهمك</span>${k[0]}</summary><p>${k[1]}</p></details><div class="row foot"><label class="tick"><input type="checkbox" id="r-${id}" data-read="${id}"> فهمته</label>${n?`<button data-art="${id}">اختبر نفسك في الموضوع (${n})</button>`:""}</div>`};
-const el=e=>{const id=e.c.toLowerCase(),t=TERMS.filter(t=>t[2]===id);
- return `<article class="el" id="${id}"><span class="code">${e.c}</span><div><h2><bdi>${e.en}</bdi></h2><p class="ques">${e.q}</p><p class="big lead">${e.idea}</p><p class="big">${WHY[id]}</p>
+const title=a=>a.c?`<b>${a.c}</b> <bdi>${a.t}</bdi>`:`<bdi dir="rtl">${a.t}</bdi>`;
+const elem=e=>{const id=e.c.toLowerCase(),t=TERMS.filter(t=>t[2]===id);
+ return `<p class="big lead">${e.idea}</p><p class="big">${WHY[id]}</p>
  <ul class="more">${e.more.map(x=>`<li>${x}</li>`).join("")}</ul>
- ${[e.steps,e.steps2].filter(Boolean).map(([h,a])=>`<h3>${h}</h3>${steps(a)}`).join("")}
- <h3>الممارسات بالترتيب</h3>${steps(e.todo)}
- <div class="pair"><div class="cafe"><h4>في العيادة</h4><p>${e.ex}</p></div>${trap(e.traps)}</div>
- ${t.length?`<h3>أهم المصطلحات</h3>${rows(t.map(x=>[x[0],x[1]]))}`:""}
- <h3>أدوات مساعدة</h3>${rows(e.tools)}${foot(id)}</div></article>`};
+ ${[e.steps,e.steps2].filter(Boolean).map(([h,a])=>`<h2>${h}</h2>${steps(a)}`).join("")}
+ <h2>الممارسات بالترتيب</h2>${steps(e.todo)}
+ <h2>مثال وتنبيهات</h2><div class="cafe"><h4>في العيادة</h4><p>${e.ex}</p></div>${trap(e.traps)}
+ ${t.length?`<h2>أهم المصطلحات</h2>${rows(t.map(x=>[x[0],x[1]]))}`:""}
+ <h2>أدوات مساعدة</h2>${rows(e.tools)}`};
+const srcOf=a=>a.c?ELS[MODS[a.m].id].find(e=>e.c===a.c):CON.find(c=>c[0]===a.id);
+// كل موضوع في صفحة مستقلة
+const artPage=(a,i)=>{const s=srcOf(a),m=MODS[a.m],p=ARTS[i-1],n=ARTS[i+1];
+ return `<section class="view" id="v-${a.id}"><header class="hero th"><div class="read"><p class="crumb"><a href="#${m.id}"><bdi>${m.en}</bdi></a></p><h1>${title(a)}</h1>${a.c?`<p>${s.q}</p>`:""}</div></header>
+ <article class="read" id="${a.id}">${a.c?elem(s):s[2].map(block).join("")}${foot(a.id)}
+ <nav class="ends" aria-label="التنقل بين المواضيع">${p?`<a href="#${p.id}">السابق<span>${title(p)}</span></a>`:"<i></i>"}<a href="#${n?n.id:"quick"}">التالي<span>${n?title(n):"مراجعة سريعة"}</span></a></nav></article></section>`};
 
-$("grid").innerHTML=MODS.map((m,k)=>`<a href="#${m.id}" class="g g${k}" style="--n:${m.w/5}"><span class="cells">${"<i></i>".repeat(m.w)}</span><span class="lab"><b>${m.en}</b>${m.w}%</span></a>`).join("");
-$("map").innerHTML=MODS.map((m,k)=>`<div class="line"><div><h3><a href="#${m.id}"><bdi>${m.en}</bdi></a></h3><p>${m.q}</p><p class="note" data-prog="${k}"></p></div><ul>${inMod(k).map(a=>`<li><a href="#${a.id}" data-link="${a.id}">${a.c?`<b>${a.c}</b> <bdi>${a.t}</bdi>`:a.t}</a></li>`).join("")}</ul></div>`).join("");
-$("mods").innerHTML=MODS.map((m,k)=>{const nx=MODS[k+1];
- return `<section class="view" id="v-${m.id}"><div class="wrap head"><h1><bdi>${m.en}</bdi></h1><div><p class="q">${m.q}</p><p>${m.intro}</p></div><p class="w">${m.w}%<span>من الاختبار</span></p></div>
- <div class="wrap body"><aside><div class="toc"><p class="note" data-prog="${k}"></p>${inMod(k).map(a=>`<a href="#${a.id}" data-link="${a.id}">${a.c?`<b>${a.c}</b> <bdi>${a.t}</bdi>`:a.t}</a>`).join("")}</div></aside><div>${ELS[m.id]?ELS[m.id].map(el).join(""):CON.map(c=>`<article id="${c[0]}"><h2>${c[1]}</h2>${c[2].map(block).join("")}${foot(c[0])}</article>`).join("")}
- <div class="row end"><button data-quiz="${k}">أسئلة الوحدة كاملة</button><a class="btn" href="#${nx?nx.id:"quick"}">التالي: ${nx?nx.en:"مراجعة سريعة"}</a></div></div></div></section>`}).join("");
+// دائرة مراحل المنهج في الصفحة الرئيسية
+const node=(x,y,i)=>`<a href="#${MODS[i].id}"><circle cx="${x}" cy="${y}" r="55" class="n${i}"/><text x="${x}" y="${y}" class="nt">${MODS[i].en}</text><text x="${x}" y="${y+22}" class="np">${MODS[i].w}%</text></a>`;
+$("loop").innerHTML=`<svg viewBox="0 0 440 440" direction="ltr" role="group" aria-label="دورة المنهج: LEARN ثم ALIGN ثم PERFORM ثم REVIEW، وغايتها Principled Performance"><defs><marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 8 5 1 9" fill="none" stroke="#8fd3ff" stroke-width="1.6"/></marker></defs>
+ <a href="#purpose"><circle cx="220" cy="220" r="86" class="mid"/><text x="220" y="215" class="ct">Principled</text><text x="220" y="240" class="ct">Performance</text></a>
+ ${[0,90,180,270].map(a=>`<path d="M283 77 A156 156 0 0 1 363 157" transform="rotate(${a} 220 220)" class="arc" marker-end="url(#ar)"/>`).join("")}
+ ${node(220,64,1)}${node(376,220,2)}${node(220,376,3)}${node(64,220,4)}</svg>`;
+const list=k=>inMod(k).map(a=>`<a href="#${a.id}" data-link="${a.id}">${title(a)}</a>`).join("");
+$("map").innerHTML=MODS.map((m,k)=>`<section><h3><a href="#${m.id}"><bdi>${m.en}</bdi></a><span>${m.w}%</span></h3><p>${m.q}</p>${list(k)}<p class="note" data-prog="${k}"></p></section>`).join("");
+$("mods").innerHTML=MODS.map((m,k)=>`<section class="view" id="v-${m.id}"><header class="hero th"><div class="read"><p class="crumb">${m.w}% من أسئلة الاختبار</p><h1><bdi>${m.en}</bdi></h1><p>${m.q}</p></div></header>
+ <div class="read"><p class="big lead">${m.intro}</p><h2>مواضيع الوحدة</h2><p class="note" data-prog="${k}"></p><div class="topics">${inMod(k).map(a=>`<a href="#${a.id}" data-link="${a.id}">${title(a)}${a.c?`<small>${srcOf(a).q}</small>`:""}</a>`).join("")}</div>
+ <div class="row foot"><a class="btn" href="#${inMod(k)[0].id}">ابدأ الوحدة</a><button data-quiz="${k}">أسئلة الوحدة كاملة</button></div></div></section>`).join("")+ARTS.map(artPage).join("");
 $("vs").innerHTML=VS.map(v=>`<a class="vs" href="#${v[3]}"><b><bdi>${v[0]}</bdi></b><b><bdi>${v[1]}</bdi></b><span>${v[2]}</span></a>`).join("");
 $("nums").innerHTML=NUMS.map(n=>`<a class="num" href="#${n[3]}"><b>${n[0]}</b><span>${n[1]}</span><bdi>${n[2]}</bdi></a>`).join("");
 
@@ -68,7 +80,7 @@ $("terms").addEventListener("click",see);$("terms").addEventListener("keydown",e
 // البحث في الموقع كله
 const flat=x=>typeof x==="string"?x:Array.isArray(x)?x.map(flat).join(" "):Object.values(x).map(flat).join(" ");
 const INDEX=[...TERMS.map(t=>({id:t[2],h:t[0],p:t[1],s:norm(t[0]),x:norm(t[0]+" "+t[1]),k:"مصطلح"})),
- ...ARTS.map(a=>{const src=a.c?ELS[MODS[a.m].id].find(e=>e.c===a.c):CON.find(c=>c[0]===a.id);return{id:a.id,h:name(a),p:a.c?src.idea:src[2].find(b=>typeof b==="string"),s:norm(name(a)),x:norm(flat([src,WHY[a.id]||"",CHECK[a.id]])),k:"شرح"}}),
+ ...ARTS.map(a=>{const src=srcOf(a);return{id:a.id,h:name(a),p:a.c?src.idea:src[2].find(b=>typeof b==="string"),s:norm(name(a)),x:norm(flat([src,WHY[a.id]||"",CHECK[a.id]])),k:"شرح"}}),
  ...VS.map(v=>({id:v[3],h:v[0]+" / "+v[1],p:v[2],s:norm(v[0]+" "+v[1]),x:norm(flat(v)),k:"مقارنة"}))];
 const find=()=>{const f=norm($("sq").value.trim());if(f.length<2){$("sres").innerHTML="";return}
  const r=INDEX.map(o=>[o,o.s===f?4:o.s.startsWith(f)?3:o.s.includes(f)?2:o.x.includes(f)?1:0]).filter(o=>o[1]).sort((a,b)=>b[1]-a[1]).slice(0,14);
@@ -102,11 +114,11 @@ function draw(){st.quiz=q;save();
 function result(c){const row=document.createElement("div"),n=q.ids.length,r=q.ids.filter(ok).length,bad=q.ids.filter(i=>!ok(i));row.className="row";
  c.append(P(Math.round(r/n*100)+"%","score"),P(`عدد الإجابات الصحيحة: ${r} من ${n}. `+(q.exam?`المدة بالدقائق: ${Math.round(q.used/60)}. درجة النجاح في الاختبار الفعلي 70.`:"")));
  if(q.exam)c.append(P(r>=85?"نتيجة ممتازة، ويكفيك الآن أن تراجع أخطاءك.":r>=70?"تجاوزت درجة النجاح بهامش بسيط. راجع الوحدات التي كانت نتيجتك فيها أقل، ثم أعد الاختبار التجريبي.":"لم تبلغ درجة النجاح بعد. راجع شرح الوحدات التي كانت نتيجتك فيها أقل قبل أن تعيد الاختبار التجريبي.","big"));
- MODS.forEach((m,k)=>{const x=q.ids.filter(i=>QS[i][0]===k);if(!x.length)return;const g=x.filter(ok).length,d=document.createElement("div"),i=document.createElement("i");d.className="bar thick";i.style.width=g/x.length*100+"%";d.append(i);c.append(P(`${m.en}: ${g} من ${x.length}`,"blab"),d)});
+ MODS.forEach((m,k)=>{const x=q.ids.filter(i=>QS[i][0]===k);if(!x.length)return;const g=x.filter(ok).length,d=document.createElement("div"),i=document.createElement("i");d.className="bar thick";i.style.width=g/x.length*100+"%";d.append(i);c.append(P(`\u200f${m.en}:\u200f ${g} من ${x.length}`,"blab"),d)});
  if(bad.length)row.append(btn(`إعادة الأسئلة الخاطئة (${bad.length})`,()=>start(q.m==="exam"?-1:q.m,bad),"on"));
  row.append(btn("ابدأ من جديد",()=>q.exam?mock():typeof q.m==="string"?byArt(q.m):byMod(q.m)));c.append(row);
  if(q.exam&&st.hist?.length>1)c.append(P("محاولاتك: "+st.hist.map(h=>`${h.d}: ${h.r}`).join("، "),"note"));
- if(bad.length){const h=document.createElement("h2");h.className="sec";h.textContent="مراجعة الأخطاء";h.style.marginTop="40px";c.append(h,...bad.map(i=>{const Q=QS[i],d=document.createElement("div");d.className="rev";d.append(P(Q[1],"en b"),P(q.ans[i]===undefined?"لم تُجب عن هذا السؤال":"✗ "+Q[2][q.ans[i]],q.ans[i]===undefined?"no":"en no"),P("✓ "+Q[2][0],"en ok"),P(Q[3]),link(Q[4]));return d}))}}
+ if(bad.length){const h=document.createElement("h2");h.className="sec";h.textContent="مراجعة الأخطاء";c.append(h,...bad.map(i=>{const Q=QS[i],d=document.createElement("div");d.className="rev";d.append(P(Q[1],"en b"),P(q.ans[i]===undefined?"لم تُجب عن هذا السؤال":"✗ "+Q[2][q.ans[i]],q.ans[i]===undefined?"no":"en no"),P("✓ "+Q[2][0],"en ok"),P(Q[3]),link(Q[4]));return d}))}}
 function question(c){const i=q.ids[q.at],Q=QS[i],a=q.ans[i],show=!q.exam&&a!==undefined,bar=document.createElement("div"),f=document.createElement("i"),row=document.createElement("div"),info=document.createElement("div");
  bar.className="bar";f.style.width=answered()/q.ids.length*100+"%";bar.append(f);info.className="row info";row.className="row";
  info.append(P(`السؤال ${q.at+1} من ${q.ids.length}`+(q.exam?`، أجبت عن ${answered()}`:""),"note"));
@@ -124,10 +136,10 @@ setInterval(()=>{if(q.exam&&!q.done){const t=left();if($("clock"))$("clock").tex
 
 document.addEventListener("click",e=>{const z=e.target.closest("[data-quiz]"),a=e.target.closest("[data-art]");
  if(z){guard(()=>byMod(+z.dataset.quiz));location.hash="quiz"}if(a){guard(()=>byArt(a.dataset.art));location.hash="quiz"}});
-function route(){const h=location.hash.slice(1),t=h?$(h):null,v=PAGES.includes(h)?h:t?.closest(".view")?.id.slice(2)||"home";page=v;
+function route(){const h=location.hash.slice(1),t=h?$(h):null,v=PAGES.includes(h)?h:t?.closest(".view")?.id.slice(2)||"home",art=ARTS.find(a=>a.id===v);page=art?MODS[art.m].id:v;
  document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+v);nav();
  const cur=$("nav").querySelector("[aria-current]");$("nav").scrollLeft+=cur.getBoundingClientRect().left-$("nav").getBoundingClientRect().left-60;
- if(t&&v!==h)t.scrollIntoView();else scrollTo(0,0)}
+ if(t&&!art&&v!==h)t.scrollIntoView();else scrollTo(0,0)}
 $("byname").textContent=AUTHOR.name;
 if(/^https:\/\/([a-z]+\.)?linkedin\.com\//.test(AUTHOR.linkedin)){$("byli").href=AUTHOR.linkedin;$("byli").hidden=false}
 if(/^https:\/\/t\.me\//.test(AUTHOR.telegram)){$("bytg").href=AUTHOR.telegram;$("bytg").hidden=false}

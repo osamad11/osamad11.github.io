@@ -7,26 +7,27 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SA">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 </head><body>
 <header class="top"><div class="wrap"><a class="brand" href="#home"><i aria-hidden="true"></i>دليل GRCP</a><nav aria-label="أقسام الموقع" class="scroll" id="nav"></nav><button id="sbtn" aria-expanded="false" aria-controls="spanel">بحث</button></div><div id="spanel" hidden><div class="wrap"><input id="sq" type="search" placeholder="ابحث في الشرح والمصطلحات والمقارنات" aria-label="ابحث في الموقع"><div id="sres" role="status"></div></div></div></header>
 <main>
 <section class="view" id="v-home">
- <div class="wrap hero"><div class="say"><h1>شرح مبسط لمنهج GRCP باللغة العربية</h1><p>يشرح هذا الدليل المنهج كاملًا بأسلوب واضح، ويُبقي المصطلحات بالإنجليزية كما ترد في الاختبار، ويوضحها بمثال عملي واحد في مختلف المواضيع: عيادة أسنان تستعد لافتتاح فرعها الثاني.</p><p class="row"><a class="btn" href="#concepts">ابدأ المذاكرة</a><a class="btn alt" href="#quiz">اختبر نفسك</a></p></div>
- <div class="hundred"><h2>توزيع أسئلة الاختبار على الوحدات</h2><div id="grid"></div><p class="note">يمثل كل مربع سؤالًا واحدًا تقريبًا من أصل 100 سؤال.</p></div></div>
- <div class="wrap"><dl class="facts"><div><dt>100</dt><dd>سؤال محتسب، وقد يُضاف إليها ما يصل إلى 15 سؤالًا غير محتسب</dd></div><div><dt>120</dt><dd>دقيقة، بمعدل دقيقة تقريبًا لكل سؤال</dd></div><div><dt>70</dt><dd>درجة النجاح</dd></div><div class="src"><dd>يُسمح بالرجوع إلى المواد أثناء الاختبار. أُخذت هذه الأرقام من موقع OCEG في ديسمبر 2026، فتأكد منها في <a href="https://www.oceg.org/certifications/grcp">الصفحة الرسمية</a> قبل موعد اختبارك.</dd></div></dl></div>
- <div class="wrap pad"><div class="cap"><h2 class="sec">المحتويات</h2><p class="note" id="prog"></p></div><div id="map"></div></div>
+ <header class="hero"><div class="wrap two"><div><h1>شرح مبسط لمنهج GRCP باللغة العربية</h1><p>يشرح هذا الدليل المنهج كاملًا بأسلوب واضح، ويُبقي المصطلحات بالإنجليزية كما ترد في الاختبار، ويوضحها بمثال عملي واحد في مختلف المواضيع: عيادة أسنان تستعد لافتتاح فرعها الثاني.</p><p class="row"><a class="btn" href="#basics">ابدأ المذاكرة</a><a class="btn alt" href="#quiz">اختبر نفسك</a></p>
+ <dl class="facts"><div><dt>100</dt><dd>سؤال محتسب</dd></div><div><dt>120</dt><dd>دقيقة</dd></div><div><dt>70</dt><dd>درجة النجاح</dd></div></dl></div>
+ <div class="pic"><div id="loop"></div><p>النسب هي أوزان الوحدات في الاختبار.<br>ووزن الوحدة الأولى <a href="#concepts"><bdi>Key Concepts</bdi></a> 30%.</p></div></div></header>
+ <div class="wrap pad"><div class="cap"><h2 class="sec">محتوى المنهج</h2><p class="note" id="prog"></p></div><div id="map"></div>
+ <p class="src note">قد يُضاف إلى الاختبار ما يصل إلى 15 سؤالًا غير محتسب، ويُسمح بالرجوع إلى المواد أثناءه. أُخذت هذه المعلومات من موقع OCEG في ديسمبر 2026، فتأكد منها في <a href="https://www.oceg.org/certifications/grcp">الصفحة الرسمية</a> قبل موعد اختبارك.</p></div>
 </section>
 <div id="mods"></div>
-<section class="view" id="v-quick"><div class="wrap head two"><h1>مراجعة سريعة</h1><div><p>صفحة تفيدك في الأيام الأخيرة قبل الاختبار، وتجمع المصطلحات المتشابهة والقوائم التي يحسن حفظها. اضغط على أي بند للانتقال إلى شرحه.</p></div></div>
- <div class="wrap pad"><h2 class="sec">مصطلحات متشابهة</h2><div id="vs"></div><h2 class="sec" style="margin-top:56px">قوائم للحفظ</h2><div id="nums"></div></div></section>
-<section class="view" id="v-terms"><div class="wrap head two"><h1>قاموس المصطلحات</h1><div><p>ابحث بالعربية أو بالإنجليزية. ويمكنك إخفاء المعاني لاختبار حفظك، ثم الضغط على أي مصطلح لإظهار معناه.</p></div></div>
- <div class="wrap pad"><div class="row tools"><input id="find" type="search" placeholder="ابحث عن مصطلح" aria-label="ابحث عن مصطلح"><button id="hide" aria-pressed="false">إخفاء المعاني</button></div><p id="count" class="note" role="status"></p><div id="terms"></div></div></section>
-<section class="view" id="v-quiz"><div class="wrap head two"><h1>اختبر نفسك</h1><div><p>أسئلة تدريبية أصلية باللغة الإنجليزية مع شرح الإجابات بالعربية. اختر وحدة للتدرب عليها، أو ابدأ اختبارًا تجريبيًا يماثل الاختبار الفعلي في عدد الأسئلة والمدة وأوزان الوحدات. وهذه الأسئلة ليست من أسئلة OCEG.</p></div></div>
- <div class="wrap pad quiz"><div class="row" id="pick"></div><div id="card"></div></div></section>
+<section class="view" id="v-quick"><header class="hero th"><div class="read"><h1>مراجعة سريعة</h1><p>صفحة تفيدك في الأيام الأخيرة قبل الاختبار، وتجمع المصطلحات المتشابهة والقوائم التي يحسن حفظها. اضغط على أي بند للانتقال إلى شرحه.</p></div></header>
+ <div class="read wide"><h2 class="sec">مصطلحات متشابهة</h2><div id="vs"></div><h2 class="sec">قوائم للحفظ</h2><div id="nums"></div></div></section>
+<section class="view" id="v-terms"><header class="hero th"><div class="read"><h1>قاموس المصطلحات</h1><p>ابحث بالعربية أو بالإنجليزية. ويمكنك إخفاء المعاني لاختبار حفظك، ثم الضغط على أي مصطلح لإظهار معناه.</p></div></header>
+ <div class="read wide"><div class="row tools"><input id="find" type="search" placeholder="ابحث عن مصطلح" aria-label="ابحث عن مصطلح"><button id="hide" aria-pressed="false">إخفاء المعاني</button></div><p id="count" class="note" role="status"></p><div id="terms"></div></div></section>
+<section class="view" id="v-quiz"><header class="hero th"><div class="read"><h1>اختبر نفسك</h1><p>أسئلة تدريبية أصلية باللغة الإنجليزية مع شرح الإجابات بالعربية. اختر وحدة للتدرب عليها، أو ابدأ اختبارًا تجريبيًا يماثل الاختبار الفعلي في عدد الأسئلة والمدة وأوزان الوحدات. وهذه الأسئلة ليست من أسئلة OCEG.</p></div></header>
+ <div class="read quiz"><div class="row" id="pick"></div><div id="card"></div></div></section>
 </main>
-<footer><div class="wrap"><div class="by"><p>إعداد<b class="d" id="byname"></b></p><div class="row"><a class="btn" id="bytg" hidden>قناتي في تيليجرام</a><a class="btn" id="byli" hidden>حسابي في LinkedIn</a></div></div><p><b>موقع غير رسمي.</b> لا يتبع هذا الموقع منظمة OCEG، وليس معتمدًا منها ولا برعايتها. GRCP® وGRCA® وPrincipled Performance® وOCEG® علامات تجارية لمالكها. يستند المحتوى إلى <a href="https://www.oceg.org/grc-capability-model-red-book/">GRC Capability Model</a>، وقد كُتب الشرح والأمثلة والأسئلة بصياغة أصلية، ولا تغني عن المنهج الرسمي.</p><p>أُعد هذا الموقع للمذاكرة قبل الاختبار، فلا تستخدمه أثناءه، واعتمد حينها على المنهج الرسمي وملاحظاتك.</p></div></footer>
+<footer><div class="wrap"><div class="by"><p>إعداد<b class="d" id="byname"></b></p><div class="row"><a class="btn alt" id="bytg" hidden>قناتي في تيليجرام</a><a class="btn alt" id="byli" hidden>حسابي في LinkedIn</a></div></div><p><b>موقع غير رسمي.</b> لا يتبع هذا الموقع منظمة OCEG، وليس معتمدًا منها ولا برعايتها. GRCP® وGRCA® وPrincipled Performance® وOCEG® علامات تجارية لمالكها. يستند المحتوى إلى <a href="https://www.oceg.org/grc-capability-model-red-book/">GRC Capability Model</a>، وقد كُتب الشرح والأمثلة والأسئلة بصياغة أصلية، ولا تغني عن المنهج الرسمي.</p><p>أُعد هذا الموقع للمذاكرة قبل الاختبار، فلا تستخدمه أثناءه، واعتمد حينها على المنهج الرسمي وملاحظاتك.</p></div></footer>
 <script src="content.js"></script><script src="questions.js"></script><script src="app.js"></script>
 </body></html>
