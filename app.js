@@ -16,22 +16,22 @@ const steps=a=>`<ol class="stairs">${a.map(([h,p],i)=>`<li><b>${i+1}</b><bdi cla
 const TOOL={late:`<div class="tool"><label for="late">التأخير بالأيام: <b id="lateN"></b></label><input id="late" type="range" min="0" max="90" value="34"><div class="zones"><i style="width:22.3%">Appetite</i><i style="width:44.4%">Tolerance</i><i style="width:33.3%">Capacity</i></div><output id="lateO" for="late"></output></div>`,
 ctl:`<div class="tool"><div class="row" id="want"></div><div class="row" id="when" style="margin-top:10px"></div><output id="ctl"></output></div>`};
 const block=b=>typeof b==="string"?`<p class="big">${b}</p>`:b.rows?rows(b.rows):b.steps?steps(b.steps):b.trap?trap(b.trap):b.ex?`<div class="cafe"><h4>في العيادة</h4><p>${b.ex}</p></div>`:TOOL[b.tool];
-const foot=id=>{const n=QS.filter(q=>q[4]===id).length,k=CHECK[id];return `<details class="chk"><summary><span>هل فهمتها؟</span>${k[0]}</summary><p>${k[1]}</p></details><div class="row foot"><label class="tick"><input type="checkbox" id="r-${id}" data-read="${id}"> فهمته</label>${n?`<button data-art="${id}">اختبر نفسك فيه (${n})</button>`:""}</div>`};
+const foot=id=>{const n=QS.filter(q=>q[4]===id).length,k=CHECK[id];return `<details class="chk"><summary><span>تحقق من فهمك</span>${k[0]}</summary><p>${k[1]}</p></details><div class="row foot"><label class="tick"><input type="checkbox" id="r-${id}" data-read="${id}"> فهمته</label>${n?`<button data-art="${id}">اختبر نفسك في الموضوع (${n})</button>`:""}</div>`};
 const el=e=>{const id=e.c.toLowerCase(),t=TERMS.filter(t=>t[2]===id);
  return `<article class="el" id="${id}"><span class="code">${e.c}</span><div><h2><bdi>${e.en}</bdi></h2><p class="ques">${e.q}</p><p class="big lead">${e.idea}</p><p class="big">${WHY[id]}</p>
  <ul class="more">${e.more.map(x=>`<li>${x}</li>`).join("")}</ul>
  ${[e.steps,e.steps2].filter(Boolean).map(([h,a])=>`<h3>${h}</h3>${steps(a)}`).join("")}
- <h3>ما الذي تفعله، بالترتيب</h3>${steps(e.todo)}
+ <h3>الممارسات بالترتيب</h3>${steps(e.todo)}
  <div class="pair"><div class="cafe"><h4>في العيادة</h4><p>${e.ex}</p></div>${trap(e.traps)}</div>
- ${t.length?`<h3>مصطلحات العنصر</h3>${rows(t.map(x=>[x[0],x[1]]))}`:""}
- <h3>أدوات وأطر</h3>${rows(e.tools)}${foot(id)}</div></article>`};
+ ${t.length?`<h3>أهم المصطلحات</h3>${rows(t.map(x=>[x[0],x[1]]))}`:""}
+ <h3>أدوات مساعدة</h3>${rows(e.tools)}${foot(id)}</div></article>`};
 
 $("grid").innerHTML=MODS.map((m,k)=>`<a href="#${m.id}" class="g g${k}" style="--n:${m.w/5}"><span class="cells">${"<i></i>".repeat(m.w)}</span><span class="lab"><b>${m.en}</b>${m.w}%</span></a>`).join("");
 $("map").innerHTML=MODS.map((m,k)=>`<div class="line"><div><h3><a href="#${m.id}"><bdi>${m.en}</bdi></a></h3><p>${m.q}</p><p class="note" data-prog="${k}"></p></div><ul>${inMod(k).map(a=>`<li><a href="#${a.id}" data-link="${a.id}">${a.c?`<b>${a.c}</b> <bdi>${a.t}</bdi>`:a.t}</a></li>`).join("")}</ul></div>`).join("");
 $("mods").innerHTML=MODS.map((m,k)=>{const nx=MODS[k+1];
  return `<section class="view" id="v-${m.id}"><div class="wrap head"><h1><bdi>${m.en}</bdi></h1><div><p class="q">${m.q}</p><p>${m.intro}</p></div><p class="w">${m.w}%<span>من الاختبار</span></p></div>
  <div class="wrap body"><aside><div class="toc"><p class="note" data-prog="${k}"></p>${inMod(k).map(a=>`<a href="#${a.id}" data-link="${a.id}">${a.c?`<b>${a.c}</b> <bdi>${a.t}</bdi>`:a.t}</a>`).join("")}</div></aside><div>${ELS[m.id]?ELS[m.id].map(el).join(""):CON.map(c=>`<article id="${c[0]}"><h2>${c[1]}</h2>${c[2].map(block).join("")}${foot(c[0])}</article>`).join("")}
- <div class="row end"><button data-quiz="${k}">أسئلة الوحدة كلها</button><a class="btn" href="#${nx?nx.id:"quick"}">التالي: ${nx?nx.en:"مراجعة سريعة"}</a></div></div></div></section>`}).join("");
+ <div class="row end"><button data-quiz="${k}">أسئلة الوحدة كاملة</button><a class="btn" href="#${nx?nx.id:"quick"}">التالي: ${nx?nx.en:"مراجعة سريعة"}</a></div></div></div></section>`}).join("");
 $("vs").innerHTML=VS.map(v=>`<a class="vs" href="#${v[3]}"><b><bdi>${v[0]}</bdi></b><b><bdi>${v[1]}</bdi></b><span>${v[2]}</span></a>`).join("");
 $("nums").innerHTML=NUMS.map(n=>`<a class="num" href="#${n[3]}"><b>${n[0]}</b><span>${n[1]}</span><bdi>${n[2]}</bdi></a>`).join("");
 
@@ -41,27 +41,27 @@ let page="home";
 const nav=()=>{$("nav").innerHTML=PAGES.map(p=>{const k=MODS.findIndex(m=>m.id===p);return `<a href="#${p}" ${p===page?'aria-current="page"':""}>${NAMES[p]||p.toUpperCase()}${k>=0&&full(k)?" ✓":""}</a>`}).join("")};
 const marks=()=>{document.querySelectorAll("[data-read]").forEach(c=>c.checked=!!st.read[c.dataset.read]);
  document.querySelectorAll("[data-link]").forEach(a=>a.classList.toggle("did",!!st.read[a.dataset.link]));
- document.querySelectorAll("[data-prog]").forEach(p=>{const k=+p.dataset.prog;p.textContent=`فهمت ${readIn(k)} من ${inMod(k).length}`});
- const n=ARTS.filter(a=>st.read[a.id]).length;$("prog").textContent=n?`تقدمك: ${n} من ${ARTS.length}. يُحفظ في هذا المتصفح.`:"ضع علامة «فهمته» تحت كل موضوع لتتابع تقدمك.";nav()};
+ document.querySelectorAll("[data-prog]").forEach(p=>{const k=+p.dataset.prog;p.textContent=`أتممت ${readIn(k)} من ${inMod(k).length}`});
+ const n=ARTS.filter(a=>st.read[a.id]).length;$("prog").textContent=n?`أتممت ${n} من ${ARTS.length} موضوعًا، ويُحفظ تقدمك في هذا المتصفح.`:"ضع علامة «فهمته» في نهاية كل موضوع لتتابع تقدمك.";nav()};
 document.addEventListener("change",e=>{const i=e.target.dataset?.read;if(i){if(e.target.checked)st.read[i]=1;else delete st.read[i];save();marks()}});
 
 // أداة النطاقات
-const late=()=>{const v=+$("late").value,z=v<=20?["Appetite","نطاق مريح. تابع عملك دون تدخل."]:v<=60?["Tolerance","خرجنا عن المريح. تعمل الضوابط المعدة مسبقًا، مثل المقاول البديل."]:["Capacity","تجاوزنا ما خططنا له، ونقترب من أقصى ما نتحمله. إجراءات أزمة: تفاوض على الإيجار وتمويل طارئ."];$("lateN").textContent=v;$("lateO").innerHTML=`<b>${z[0]}</b>${z[1]}`};
+const late=()=>{const v=+$("late").value,z=v<=20?["Appetite","التأخير ضمن النطاق المريح، ولا حاجة إلى أي تدخل."]:v<=60?["Tolerance","تجاوز التأخير النطاق المريح، لكنه ما زال ضمن ما خُطط له، فتعمل الضوابط المعدّة مسبقًا، مثل الاستعانة بمقاول بديل."]:["Capacity","تجاوز التأخير ما خُطط له واقترب من أقصى ما يمكن تحمّله، فتُفعَّل إجراءات الأزمات، مثل إعادة التفاوض على الإيجار وتوفير تمويل طارئ."];$("lateN").textContent=v;$("lateO").innerHTML=`<b>${z[0]}</b>${z[1]}`};
 $("late").addEventListener("input",late);
 // أداة أنواع الضوابط
-const CT={y:[["Promote / Enable","يزيد احتمال حدث مرغوب. مثال: يوم فحص مجاني لطلاب المدرسة المجاورة."],["Detect","يكشف أن الحدث يقع. مثال: تقرير يلاحظ زيادة الحجوزات من حي جديد."],["Compound / Accelerate","يضاعف أثر ما نجح. مثال: زاد الطلب، فتفتح فترة مسائية وتكافئ من أحال المرضى."]],n:[["Prevent / Deter","يقلل احتمال حدث غير مرغوب. مثال: صيانة جهاز التعقيم قبل أن يتعطل."],["Detect","يكشف أن الحدث يقع. مثال: تنبيه من ثلاجة المواد."],["Correct / Recover","يوقف الضرر ثم يعيدك لوضعك. مثال: إيقاف الجهاز المعطل، ثم إصلاحه وإعادة تعقيم الأدوات."]]};
+const CT={y:[["Promote / Enable","يزيد احتمال وقوع حدث مرغوب، مثل تنظيم يوم فحص مجاني لطلاب المدرسة المجاورة."],["Detect","يكشف وقوع الحدث، مثل تقرير يُظهر زيادة الحجوزات من حي جديد."],["Compound / Accelerate","يضاعف أثر النجاح، مثل إضافة فترة مسائية بعد زيادة الطلب ومكافأة من رشّح العيادة لغيره."]],n:[["Prevent / Deter","يقلل احتمال وقوع حدث غير مرغوب، مثل صيانة جهاز التعقيم قبل أن يتعطل."],["Detect","يكشف وقوع الحدث، مثل تنبيه تصدره ثلاجة المواد عند ارتفاع حرارتها."],["Correct / Recover","يوقف الضرر ثم يعيد الأمور إلى نصابها، مثل إيقاف الجهاز المعطل ثم إصلاحه وإعادة تعقيم الأدوات."]]};
 let want="n",when=0;
 const ctl=()=>{const b=(id,a,cur,f)=>{$(id).replaceChildren(...a.map(([v,t])=>{const x=document.createElement("button");x.textContent=t;x.id=id+v;x.setAttribute("aria-pressed",v===cur);x.addEventListener("click",()=>{f(v);ctl();$(id+v).focus()});return x}))};
- b("want",[["y","حدث مرغوب"],["n","حدث غير مرغوب"]],want,v=>want=v);b("when",[[0,"قبله"],[1,"أثناءه"],[2,"بعده"]],when,v=>when=v);
- $("ctl").innerHTML=`<b><bdi>${CT[want][when][0]}</bdi></b>${CT[want][when][1]} <br>النوع: ${["Proactive، ويغير Likelihood","Detective، ويكشف","Responsive، ويغير Impact"][when]}`};
+ b("want",[["y","حدث مرغوب"],["n","حدث غير مرغوب"]],want,v=>want=v);b("when",[[0,"قبل وقوعه"],[1,"عند وقوعه"],[2,"بعد وقوعه"]],when,v=>when=v);
+ $("ctl").innerHTML=`<b><bdi>${CT[want][when][0]}</bdi></b>${CT[want][when][1]} <br>النوع: ${["Proactive، ويؤثر في Likelihood","Detective، ويكشف وقوع الحدث","Responsive، ويؤثر في Impact"][when]}`};
 
 // القاموس
 const norm=s=>s.toLowerCase().replace(/[ًٌٍَُِّْ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
 const terms=()=>{const f=norm($("find").value.trim()),r=TERMS.filter(t=>norm(t[0]+" "+t[1]).includes(f)).sort((a,b)=>a[0].localeCompare(b[0]));
- $("count").textContent=r.length?`عدد المصطلحات: ${r.length}`:"لا يوجد مصطلح بهذا البحث. جرب كلمة أقصر.";
+ $("count").textContent=r.length?`عدد المصطلحات: ${r.length}`:"لم نجد مصطلحًا مطابقًا. جرّب كلمة أقصر.";
  $("terms").innerHTML=r.map(t=>`<div tabindex="0"><b>${t[0]}</b><span>${t[1]} <a href="#${t[2]}">الشرح</a></span></div>`).join("")};
 $("find").addEventListener("input",terms);
-$("hide").addEventListener("click",()=>{const h=$("terms").classList.toggle("hid");$("hide").setAttribute("aria-pressed",h);$("hide").textContent=h?"أظهر المعاني":"أخفِ المعاني";terms()});
+$("hide").addEventListener("click",()=>{const h=$("terms").classList.toggle("hid");$("hide").setAttribute("aria-pressed",h);$("hide").textContent=h?"إظهار المعاني":"إخفاء المعاني";terms()});
 const see=e=>e.target.closest("#terms div")?.classList.toggle("see");
 $("terms").addEventListener("click",see);$("terms").addEventListener("keydown",e=>{if(e.key==="Enter")see(e)});
 
@@ -72,7 +72,7 @@ const INDEX=[...TERMS.map(t=>({id:t[2],h:t[0],p:t[1],s:norm(t[0]),x:norm(t[0]+" 
  ...VS.map(v=>({id:v[3],h:v[0]+" / "+v[1],p:v[2],s:norm(v[0]+" "+v[1]),x:norm(flat(v)),k:"مقارنة"}))];
 const find=()=>{const f=norm($("sq").value.trim());if(f.length<2){$("sres").innerHTML="";return}
  const r=INDEX.map(o=>[o,o.s===f?4:o.s.startsWith(f)?3:o.s.includes(f)?2:o.x.includes(f)?1:0]).filter(o=>o[1]).sort((a,b)=>b[1]-a[1]).slice(0,14);
- $("sres").innerHTML=r.length?r.map(([o])=>`<a href="#${o.id}"><small>${o.k}</small><b><bdi>${o.h}</bdi></b><span>${o.p}</span></a>`).join(""):"<p>لا توجد نتيجة. جرب كلمة أقصر، أو المصطلح بالإنجليزي.</p>"};
+ $("sres").innerHTML=r.length?r.map(([o])=>`<a href="#${o.id}"><small>${o.k}</small><b><bdi>${o.h}</bdi></b><span>${o.p}</span></a>`).join(""):"<p>لم نجد نتائج مطابقة. جرّب كلمة أقصر أو اكتب المصطلح بالإنجليزية.</p>"};
 const panel=o=>{$("spanel").hidden=!o;$("sbtn").setAttribute("aria-expanded",o);if(o)$("sq").focus()};
 $("sbtn").addEventListener("click",()=>panel($("spanel").hidden));$("sq").addEventListener("input",find);
 $("sres").addEventListener("click",e=>{if(e.target.closest("a"))panel(false)});
@@ -92,34 +92,34 @@ const link=id=>{const a=document.createElement("a");a.href="#"+id;a.textContent=
 const left=()=>Math.max(0,LIMIT-Math.floor((Date.now()-q.t0)/1000)),clock=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 const ok=i=>q.ans[i]===0,answered=()=>Object.keys(q.ans).length;
 // يطلب تأكيدًا قبل ترك محاكاة لم تنته
-const guard=f=>{if(q.exam&&!q.done&&answered()){ask={t:"ستُمسح إجاباتك في المحاكاة الحالية. تكمل؟",f};draw()}else f()};
+const guard=f=>{if(q.exam&&!q.done&&answered()){ask={t:"ستُحذف إجاباتك في الاختبار التجريبي الحالي. هل تريد المتابعة؟",f};draw()}else f()};
 const finish=()=>{q.done=true;q.used=LIMIT-left();if(q.exam){(st.hist=st.hist||[]).push({d:new Date().toLocaleDateString("ar-SA-u-ca-gregory-nu-latn"),r:q.ids.filter(ok).length});st.hist=st.hist.slice(-10)}ask=null;draw();scrollTo(0,0)};
 function draw(){st.quiz=q;save();
- $("pick").replaceChildren(...[["exam","محاكاة الاختبار: 100 سؤال"],[-1,"كل الأسئلة"],...MODS.map((m,i)=>[i,NAMES[m.id]||m.en])].map(([v,t])=>{const b=btn(t,()=>guard(()=>v==="exam"?mock():byMod(v)));b.setAttribute("aria-pressed",q.m===v);return b}));
+ $("pick").replaceChildren(...[["exam","اختبار تجريبي (100 سؤال)"],[-1,"كل الأسئلة"],...MODS.map((m,i)=>[i,NAMES[m.id]||m.en])].map(([v,t])=>{const b=btn(t,()=>guard(()=>v==="exam"?mock():byMod(v)));b.setAttribute("aria-pressed",q.m===v);return b}));
  const c=$("card");c.replaceChildren();
  if(ask){const d=document.createElement("div"),r=document.createElement("div");d.className="ask-box";r.className="row";r.append(btn("نعم",()=>{const f=ask.f;ask=null;f()},"on"),btn("لا",()=>{ask=null;draw()}));d.append(P(ask.t),r);c.append(d)}
  q.done||q.at>=q.ids.length?result(c):question(c)}
 function result(c){const row=document.createElement("div"),n=q.ids.length,r=q.ids.filter(ok).length,bad=q.ids.filter(i=>!ok(i));row.className="row";
- c.append(P(Math.round(r/n*100)+"%","score"),P(`${r} صحيحة من ${n}. `+(q.exam?`الوقت: ${Math.round(q.used/60)} دقيقة. النجاح في الاختبار الفعلي من 70.`:"")));
- if(q.exam)c.append(P(r>=85?"نتيجة مريحة. راجع أخطاءك فقط.":r>=70?"فوق حد النجاح، لكن الهامش صغير. راجع الوحدات الأضعف ثم أعد المحاكاة.":"تحت حد النجاح. ارجع إلى الشرح في الوحدات الأضعف قبل محاكاة جديدة.","big"));
+ c.append(P(Math.round(r/n*100)+"%","score"),P(`عدد الإجابات الصحيحة: ${r} من ${n}. `+(q.exam?`المدة بالدقائق: ${Math.round(q.used/60)}. درجة النجاح في الاختبار الفعلي 70.`:"")));
+ if(q.exam)c.append(P(r>=85?"نتيجة ممتازة، ويكفيك الآن أن تراجع أخطاءك.":r>=70?"تجاوزت درجة النجاح بهامش بسيط. راجع الوحدات التي كانت نتيجتك فيها أقل، ثم أعد الاختبار التجريبي.":"لم تبلغ درجة النجاح بعد. راجع شرح الوحدات التي كانت نتيجتك فيها أقل قبل أن تعيد الاختبار التجريبي.","big"));
  MODS.forEach((m,k)=>{const x=q.ids.filter(i=>QS[i][0]===k);if(!x.length)return;const g=x.filter(ok).length,d=document.createElement("div"),i=document.createElement("i");d.className="bar thick";i.style.width=g/x.length*100+"%";d.append(i);c.append(P(`${m.en}: ${g} من ${x.length}`,"blab"),d)});
- if(bad.length)row.append(btn(`تدرب على الأخطاء (${bad.length})`,()=>start(q.m==="exam"?-1:q.m,bad),"on"));
+ if(bad.length)row.append(btn(`إعادة الأسئلة الخاطئة (${bad.length})`,()=>start(q.m==="exam"?-1:q.m,bad),"on"));
  row.append(btn("ابدأ من جديد",()=>q.exam?mock():typeof q.m==="string"?byArt(q.m):byMod(q.m)));c.append(row);
  if(q.exam&&st.hist?.length>1)c.append(P("محاولاتك: "+st.hist.map(h=>`${h.d}: ${h.r}`).join("، "),"note"));
- if(bad.length){const h=document.createElement("h2");h.className="sec";h.textContent="راجع أخطاءك";h.style.marginTop="40px";c.append(h,...bad.map(i=>{const Q=QS[i],d=document.createElement("div");d.className="rev";d.append(P(Q[1],"en b"),P(q.ans[i]===undefined?"لم تجب":"✗ "+Q[2][q.ans[i]],q.ans[i]===undefined?"no":"en no"),P("✓ "+Q[2][0],"en ok"),P(Q[3]),link(Q[4]));return d}))}}
+ if(bad.length){const h=document.createElement("h2");h.className="sec";h.textContent="مراجعة الأخطاء";h.style.marginTop="40px";c.append(h,...bad.map(i=>{const Q=QS[i],d=document.createElement("div");d.className="rev";d.append(P(Q[1],"en b"),P(q.ans[i]===undefined?"لم تُجب عن هذا السؤال":"✗ "+Q[2][q.ans[i]],q.ans[i]===undefined?"no":"en no"),P("✓ "+Q[2][0],"en ok"),P(Q[3]),link(Q[4]));return d}))}}
 function question(c){const i=q.ids[q.at],Q=QS[i],a=q.ans[i],show=!q.exam&&a!==undefined,bar=document.createElement("div"),f=document.createElement("i"),row=document.createElement("div"),info=document.createElement("div");
  bar.className="bar";f.style.width=answered()/q.ids.length*100+"%";bar.append(f);info.className="row info";row.className="row";
  info.append(P(`السؤال ${q.at+1} من ${q.ids.length}`+(q.exam?`، أجبت عن ${answered()}`:""),"note"));
  if(q.exam){const t=P(clock(left()),"clock");t.id="clock";info.append(t)}
  c.append(bar,info,P(Q[1],"ask en"));
  q.ord[i].forEach((o,k)=>{const b=btn("ABCD"[k]+". "+Q[2][o],()=>{q.ans[i]=o;draw();$(q.exam?"o"+k:"nextq").focus({preventScroll:true})},"opt");b.id="o"+k;if(q.exam)b.setAttribute("aria-pressed",a===o);if(show){b.disabled=true;if(o===0){b.classList.add("ok");b.textContent+=" ✓"}else if(o===a){b.classList.add("no");b.textContent+=" ✗"}}c.append(b)});
- if(show){const w=P((a===0?"صحيح. ":"ليست هذه. ")+Q[3]+" ","why");w.append(link(Q[4]));c.append(w)}
+ if(show){const w=P((a===0?"إجابة صحيحة. ":"إجابة غير صحيحة. ")+Q[3]+" ","why");w.append(link(Q[4]));c.append(w)}
  const last=q.at+1>=q.ids.length;
- if(q.exam){const go=d=>{q.at+=d;draw()},p=btn("السابق",()=>go(-1)),n=btn("التالي",()=>go(1),"on"),g=btn(q.flag[i]?"أزل العلامة":"علّم للمراجعة",()=>{if(q.flag[i])delete q.flag[i];else q.flag[i]=1;draw()});
+ if(q.exam){const go=d=>{q.at+=d;draw()},p=btn("السابق",()=>go(-1)),n=btn("التالي",()=>go(1),"on"),g=btn(q.flag[i]?"إزالة العلامة":"تعليم للمراجعة",()=>{if(q.flag[i])delete q.flag[i];else q.flag[i]=1;draw()});
   p.disabled=!q.at;n.disabled=last;g.setAttribute("aria-pressed",!!q.flag[i]);
-  row.append(p,n,g,btn("أنهِ المحاكاة",()=>{const m=q.ids.length-answered();if(m){ask={t:`بقي ${m} دون إجابة وستُحسب خاطئة. تنهي الآن؟`,f:finish};draw();$("card").scrollIntoView({block:"center"})}else finish()}));
+  row.append(p,n,g,btn("إنهاء الاختبار",()=>{const m=q.ids.length-answered();if(m){ask={t:`عدد الأسئلة التي لم تُجب عنها: ${m}، وستُحسب إجاباتها خاطئة. هل تريد إنهاء الاختبار الآن؟`,f:finish};draw();$("card").scrollIntoView({block:"center"})}else finish()}));
   const pad=document.createElement("div");pad.className="padq";q.ids.forEach((x,k)=>{const b=btn(k+1,()=>{q.at=k;draw()},(q.ans[x]!==undefined?"has ":"")+(q.flag[x]?"flag ":"")+(k===q.at?"cur":""));b.setAttribute("aria-label",`السؤال ${k+1}`);pad.append(b)});c.append(row,pad)}
- else if(show){const n=btn(last?"اعرض النتيجة":"السؤال التالي",()=>{if(last)finish();else{q.at++;draw()}},"on");n.id="nextq";row.append(n);c.append(row)}}
+ else if(show){const n=btn(last?"عرض النتيجة":"السؤال التالي",()=>{if(last)finish();else{q.at++;draw()}},"on");n.id="nextq";row.append(n);c.append(row)}}
 setInterval(()=>{if(q.exam&&!q.done){const t=left();if($("clock"))$("clock").textContent=clock(t);if(!t)finish()}},1000);
 
 document.addEventListener("click",e=>{const z=e.target.closest("[data-quiz]"),a=e.target.closest("[data-art]");
